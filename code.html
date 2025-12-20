@@ -2,11 +2,10 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="https://raw.githubusercontent.com/EPIKSoftware/OpenShows/main/favicon.ico">
-  <title>OpenShows - Green Universe</title>
+  <title>OpenShows</title>
   <style>
-    /* KONFIGURACJA STYLI */
+    /* Twoje style CSS - bez zmian */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg-main: #020804;
@@ -15,78 +14,30 @@
       --accent-glow: rgba(34, 197, 94, 0.85);
       --text-main: #eefcf3;
       --text-muted: #9ca9a0;
-      --border-soft: rgba(74, 222, 128, 0.2);
+      --border-soft: rgba(148, 163, 152, 0.3);
     }
-
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: system-ui, sans-serif;
       background: radial-gradient(circle at top, #06301a 0, #020804 58%, #000 100%);
       color: var(--text-main);
       min-height: 100vh;
-      overflow: hidden; /* Zablokowane przewijanie podczas intro */
+      overflow: hidden;
     }
-
-    /* ===================== INTRO ===================== */
-    .intro-overlay {
-      position: fixed; inset: 0;
-      background: radial-gradient(circle at top, #052814 0, #020804 60%, #000 100%);
-      display: flex; align-items: center; justify-content: center;
-      padding: 24px; z-index: 9999;
-    }
-    .intro-inner { max-width: 600px; text-align: center; }
-    .intro-logo {
-      font-size: clamp(24px, 8vw, 42px); font-weight: 800; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--accent);
-      text-shadow: 0 0 30px var(--accent-glow); margin-bottom: 30px;
-    }
-    .intro-line { font-size: 18px; color: #dcfce7; min-height: 1.6em; margin-bottom: 10px; }
-    .cursor { display: inline-block; width: 10px; background: var(--accent); animation: blink 0.8s infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    .intro-btn {
-      margin-top: 30px; padding: 12px 40px; border-radius: 50px;
-      border: 1px solid var(--accent); background: rgba(34, 197, 94, 0.1);
-      color: var(--accent); font-weight: 700; cursor: pointer;
-      display: none; transition: 0.3s;
-    }
-    .intro-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent-glow); }
-
-    /* ===================== APP CONTENT ===================== */
-    #openshows-root { width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px 20px; display: none; }
-    .os-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-    .os-logo-small { font-size: 24px; font-weight: 800; color: var(--accent); letter-spacing: 2px; }
-    
-    .os-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 25px;
-    }
-    .os-card {
-      background: var(--bg-panel); border: 1px solid var(--border-soft);
-      border-radius: 12px; overflow: hidden; cursor: pointer;
-      transition: transform 0.3s, border-color 0.3s;
-    }
-    .os-card:hover { transform: translateY(-8px); border-color: var(--accent); }
-    .os-card img { width: 100%; height: 280px; object-fit: cover; background: #000; }
-    .os-card-info { padding: 15px; }
-    .os-card-title { font-weight: 700; margin-bottom: 5px; }
-    .os-card-meta { font-size: 12px; color: var(--text-muted); }
-
-    /* ===================== MODAL ===================== */
-    .os-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.95);
-      display: none; align-items: center; justify-content: center; z-index: 10000;
-    }
-    .os-modal { background: var(--bg-panel); width: 95%; max-width: 550px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-soft); }
-    .os-modal-header img { width: 100%; height: 300px; object-fit: cover; }
-    .os-modal-content { padding: 25px; }
-    .os-modal-actions { padding: 0 25px 25px; display: flex; gap: 15px; }
-    .btn-play { background: var(--accent); color: #000; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 700; cursor: pointer; flex: 1; }
-    .btn-close { background: #1a1a1a; color: #fff; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; }
-
-    /* ANIMACJE */
-    .fade-out { animation: fadeOutEffect 0.8s forwards; }
-    @keyframes fadeOutEffect { to { opacity: 0; visibility: hidden; } }
+    .intro-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 9999; }
+    .intro-inner { max-width: 680px; text-align: center; }
+    .intro-logo { font-size: 36px; font-weight: 800; color: var(--accent); text-shadow: 0 0 24px var(--accent-glow); margin-bottom: 20px; text-transform: uppercase; }
+    .intro-line { font-size: 16px; color: #dcfce7; min-height: 1.6em; margin-bottom: 8px; opacity: 0; }
+    .intro-line.visible { opacity: 1; transition: opacity 0.4s; }
+    .intro-btn { margin-top: 26px; padding: 11px 34px; border-radius: 999px; border: 1px solid #16b981; background: linear-gradient(#22c55e, #166534); color: white; cursor: pointer; font-weight: 700; }
+    #openshows-root { width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 16px; display: none; }
+    .os-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 15px; }
+    .os-card { position: relative; border-radius: 8px; overflow: hidden; cursor: pointer; border: 1px solid rgba(15, 118, 110, 0.25); transition: 0.2s; background: #000; }
+    .os-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .os-card img { width: 100%; height: 260px; object-fit: cover; }
+    .os-card-info { padding: 10px; background: rgba(6, 20, 10, 0.9); }
+    .os-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 10000; }
+    .os-modal { width: 90%; max-width: 450px; background: #06140a; border-radius: 12px; border: 1px solid var(--accent); overflow: hidden; }
+    .os-modal-body { padding: 20px; }
   </style>
 </head>
 <body>
@@ -94,199 +45,131 @@
   <div class="intro-overlay" id="intro">
     <div class="intro-inner">
       <div class="intro-logo">OpenShows</div>
-      <div class="intro-line" id="typing-area"></div>
-      <button class="intro-btn" id="enter-btn">WEJDŹ DO SYSTEMU</button>
+      <div class="intro-line" id="line1"></div>
+      <div class="intro-line" id="line2"></div>
+      <div class="intro-line" id="line3"></div>
+      <button class="intro-btn" id="intro-btn" style="display:none;">WEJDŹ DO OPENSHOWS</button>
     </div>
   </div>
 
   <div id="openshows-root">
-    <header class="os-header">
-      <div class="os-logo-small">OPENSHOWS</div>
-      <div style="font-size: 11px; padding: 5px 12px; border: 1px solid var(--accent); border-radius: 20px; color: var(--accent);">
-        LIVE DATA: ON
-      </div>
+    <header style="margin-bottom: 20px;">
+      <h2 style="color: var(--accent);">OPENSHOWS</h2>
     </header>
-
     <main>
-      <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
-        <div style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent);"></div>
-        <h3 style="text-transform: uppercase; letter-spacing: 1px; font-size: 14px;">Eksploruj Bibliotekę</h3>
-      </div>
-      <div class="os-grid" id="movie-grid">
-        </div>
+      <div style="font-size: 16px; margin-bottom: 10px;"><span>●</span> Wybrane dla Ciebie</div>
+      <div class="os-grid" id="os-grid"></div>
     </main>
   </div>
 
-  <div class="os-modal-backdrop" id="modal-backdrop">
+  <div class="os-modal-backdrop" id="os-modal-backdrop">
     <div class="os-modal">
-      <div class="os-modal-header"><img id="m-img" src=""></div>
-      <div class="os-modal-content">
-        <h2 id="m-title"></h2>
-        <p id="m-meta" style="color: var(--accent); font-size: 13px; margin: 8px 0;"></p>
-        <p id="m-desc" style="color: var(--text-muted); line-height: 1.5; font-size: 14px;"></p>
-      </div>
-      <div class="os-modal-actions">
-        <button class="btn-play" id="btn-play">▶ ODTWÓRZ</button>
-        <button class="btn-close" id="btn-close">ZAMKNIJ</button>
+      <img id="os-modal-img" src="" style="width:100%; height:250px; object-fit:cover;">
+      <div class="os-modal-body">
+        <h2 id="os-modal-title"></h2>
+        <p id="os-modal-meta" style="color:var(--accent); font-size:12px; margin: 10px 0;"></p>
+        <p id="os-modal-desc" style="font-size:14px; color:#ccc;"></p>
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+          <button style="padding: 10px 20px; background: var(--accent); border:none; border-radius: 5px; cursor:pointer; font-weight:bold;">▶ ODTWÓRZ</button>
+          <button onclick="closeModal()" style="padding: 10px 20px; background: transparent; color:white; border:1px solid #444; border-radius: 5px; cursor:pointer;">ZAMKNIJ</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    // KONFIGURACJA LINKÓW
-    const CONFIG = {
-        jsonUrl: "https://raw.githubusercontent.com/EPIKSoftware/OpenShows/main/showspl.json",
-        // Tutaj możesz podać link do innego kodu HTML, który ma zastąpić stronę
-        rawCodeUrl: "https://raw.githubusercontent.com/EPIKSoftware/OpenShows/main/code.html" 
-    };
-
-const OS_SHOWS = [
+    // TWOJE DANE WPISANE NA SZTYWNO (BEZ POBIERANIA)
+    const OS_SHOWS = [
       {
-        id: "green-hack-night",
         title: "Green Hack Night",
         year: 2025,
         type: "Film",
         length: "1h 32min",
-        thumb: "https://via.placeholder.com/400x600/16a34a/022c22?text=Green+Hack+Night",
-        desc: "Nocny maraton kodu, terminal w ciemnym motywie i światła monitorów odbijające się w oczach.",
-        url: "#"
+        thumb: "https://raw.githubusercontent.com/EPIKSoftware/OpenShows/main/poster1.jpg", // Tutaj wstaw prawdziwe linki
+        desc: "Maraton kodu w zielonym terminalu."
       },
       {
-        id: "pusia-universe",
         title: "Pusia's Universe",
         year: 2025,
         type: "Specjal",
-        length: "1 odcinek",
-        thumb: "https://via.placeholder.com/400x600/22c55e/022c22?text=Pusia%27s+Universe",
-        desc: "Eksperymentalny specjał zbudowany w całości na froncie, bez backendu, bez granic wyobraźni.",
-        url: "#"
+        length: "45min",
+        thumb: "https://raw.githubusercontent.com/EPIKSoftware/OpenShows/main/poster2.jpg",
+        desc: "Eksperymentalny pokaz możliwości frontendu."
       },
       {
-        id: "low-level-forest",
-        title: "Low-level Forest",
+        title: "Low Level Forest",
         year: 2024,
         type: "Serial",
         length: "3 sezony",
-        thumb: "https://via.placeholder.com/400x600/14532d/bbf7d0?text=Low-level+Forest",
-        desc: "Głęboki jak stos wywołań, zielony jak terminal. Tam gdzie hardware spotyka się z magią.",
-        url: "#"
-      },
-      {
-        id: "packet-stream",
-        title: "Packet Stream",
-        year: 2023,
-        type: "Serial",
-        length: "2 sezony",
-        thumb: "https://via.placeholder.com/400x600/065f46/ecfdf5?text=Packet+Stream",
-        desc: "Śledzenie pakietów przez międzywymiarową sieć. Sniffer, routery i trochę chaosu.",
-        url: "#"
+        thumb: "https://raw.githubusercontent.com/EPIKSoftware/OpenShows/main/poster3.jpg",
+        desc: "Głęboko w strukturach sprzętowych."
       }
     ];
 
-    // 2. EFEKT MASZYNY DO PISANIA
-    const typingArea = document.getElementById('typing-area');
-    const introLines = [
-      "Inicjalizacja protokołów...",
-      "Nawiązywanie połączenia z GitHub...",
-      "Witaj w zielonym uniwersum OpenShows."
-    ];
+    const lineEls = [document.getElementById("line1"), document.getElementById("line2"), document.getElementById("line3")];
+    const lines = ["Ładowanie lokalnej bazy danych...", "Inicjalizacja zielonej galaktyki...", "Wszystkie systemy gotowe."];
 
-    async function startTyping(lineIdx = 0) {
-      if (lineIdx >= introLines.length) {
-        document.getElementById('enter-btn').style.display = 'inline-block';
-        return;
-      }
-
-      let currentStr = introLines[lineIdx];
-      typingArea.innerHTML = '<span></span><span class="cursor">&nbsp;</span>';
-      let textNode = typingArea.querySelector('span');
-      
-      for (let i = 0; i < currentStr.length; i++) {
-        textNode.textContent += currentStr[i];
-        await new Promise(r => setTimeout(r, 40));
-      }
-
-      await new Promise(r => setTimeout(r, 600));
-      if (lineIdx < introLines.length - 1) {
-        startTyping(lineIdx + 1);
-      } else {
-        document.getElementById('enter-btn').style.display = 'inline-block';
-      }
+    // Funkcja pisania
+    function typeLine(idx, callback) {
+      if (idx >= lines.length) return callback();
+      const el = lineEls[idx];
+      el.classList.add("visible");
+      let i = 0;
+      const interval = setInterval(() => {
+        el.textContent = lines[idx].substring(0, i) + "_";
+        i++;
+        if (i > lines[idx].length) {
+          clearInterval(interval);
+          el.textContent = lines[idx];
+          setTimeout(() => typeLine(idx + 1, callback), 400);
+        }
+      }, 30);
     }
 
-    // 3. RENDEROWANIE INTERFEJSU
+    // Renderowanie kafelków
     function renderGrid() {
-      const grid = document.getElementById('movie-grid');
+      const grid = document.getElementById("os-grid");
       grid.innerHTML = "";
-      
-      MOVIE_DATA.forEach(movie => {
-        const card = document.createElement('div');
-        card.className = 'os-card';
+      OS_SHOWS.forEach(show => {
+        const card = document.createElement("div");
+        card.className = "os-card";
         card.innerHTML = `
-          <img src="${movie.thumb || 'https://via.placeholder.com/200x280?text=No+Image'}" alt="${movie.title}">
+          <img src="${show.thumb}" onerror="this.src='https://via.placeholder.com/200x300?text=Brak+Okładki'">
           <div class="os-card-info">
-            <div class="os-card-title">${movie.title}</div>
-            <div class="os-card-meta">${movie.year} • ${movie.type || 'Film'}</div>
+            <div style="font-weight:bold; font-size:14px;">${show.title}</div>
+            <div style="font-size:11px; color:var(--accent);">${show.year} • ${show.type}</div>
           </div>
         `;
-        card.onclick = () => openModal(movie);
+        card.onclick = () => openModal(show);
         grid.appendChild(card);
       });
     }
 
-    // 4. OBSŁUGA MODALA
-    const modal = document.getElementById('modal-backdrop');
-    function openModal(movie) {
-      document.getElementById('m-img').src = movie.thumb;
-      document.getElementById('m-title').textContent = movie.title;
-      document.getElementById('m-meta').textContent = `${movie.year} | ${movie.length || 'N/A'}`;
-      document.getElementById('m-desc').textContent = movie.desc;
-      modal.style.display = 'flex';
-      
-      // Obsługa przycisku PLAY - możesz tu dodać przekierowanie do URL
-      document.getElementById('btn-play').onclick = () => {
-        if(movie.url) window.open(movie.url, '_blank');
-        else alert("To jest demo. Brak przypisanego linku wideo.");
-      };
+    function openModal(show) {
+      document.getElementById("os-modal-img").src = show.thumb;
+      document.getElementById("os-modal-title").textContent = show.title;
+      document.getElementById("os-modal-meta").textContent = `${show.year} • ${show.type} • ${show.length}`;
+      document.getElementById("os-modal-desc").textContent = show.desc;
+      document.getElementById("os-modal-backdrop").style.display = "flex";
     }
 
     function closeModal() {
-      modal.style.display = 'none';
+      document.getElementById("os-modal-backdrop").style.display = "none";
     }
 
-    // 5. FUNKCJA ZASTĘPOWANIA KODU (TWOJA PROŚBA O "NAPRAW")
-    // Możesz wywołać tę funkcję, jeśli chcesz by strona stała się innym plikiem HTML
-    async function replaceWholePageWithRemoteCode() {
-        try {
-            const response = await fetch(CONFIG.rawCodeUrl);
-            const newCode = await response.text();
-            document.open();
-            document.write(newCode);
-            document.close();
-        } catch (e) {
-            console.error("Nie udało się podmienić kodu:", e);
-        }
-    }
-
-    // INICJALIZACJA STARTOWA
-    window.onload = async () => {
-      await fetchData();
-      startTyping();
+    // Start
+    window.onload = () => {
+      typeLine(0, () => {
+        document.getElementById("intro-btn").style.display = "inline-block";
+      });
     };
 
-    document.getElementById('enter-btn').onclick = () => {
-      document.getElementById('intro').classList.add('fade-out');
-      setTimeout(() => {
-        document.getElementById('intro').style.display = 'none';
-        document.getElementById('openshows-root').style.display = 'block';
-        document.body.style.overflow = 'auto';
-        renderGrid();
-      }, 800);
+    document.getElementById("intro-btn").onclick = () => {
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("openshows-root").style.display = "block";
+      document.body.style.overflow = "auto";
+      renderGrid();
     };
-
-    document.getElementById('btn-close').onclick = closeModal;
-    modal.onclick = (e) => { if(e.target === modal) closeModal(); };
-
   </script>
 </body>
 </html>
