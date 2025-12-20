@@ -489,48 +489,14 @@
 
   <script>
     /* ========= DANE DEMO – TU MOŻESZ PODMIENIĆ NA JSON/FIREBASE ========= */
-    const OS_SHOWS = [
-      {
-        id: "green-hack-night",
-        title: "Green Hack Night",
-        year: 2025,
-        type: "Film",
-        length: "1h 32min",
-        thumb: "https://via.placeholder.com/400x600/16a34a/022c22?text=Green+Hack+Night",
-        desc: "Nocny maraton kodu, terminal w ciemnym motywie i światła monitorów odbijające się w oczach.",
-        url: "#"
-      },
-      {
-        id: "pusia-universe",
-        title: "Pusia's Universe",
-        year: 2025,
-        type: "Specjal",
-        length: "1 odcinek",
-        thumb: "https://via.placeholder.com/400x600/22c55e/022c22?text=Pusia%27s+Universe",
-        desc: "Eksperymentalny specjał zbudowany w całości na froncie, bez backendu, bez granic wyobraźni.",
-        url: "#"
-      },
-      {
-        id: "low-level-forest",
-        title: "Low-level Forest",
-        year: 2024,
-        type: "Serial",
-        length: "3 sezony",
-        thumb: "https://via.placeholder.com/400x600/14532d/bbf7d0?text=Low-level+Forest",
-        desc: "Głęboki jak stos wywołań, zielony jak terminal. Tam gdzie hardware spotyka się z magią.",
-        url: "#"
-      },
-      {
-        id: "packet-stream",
-        title: "Packet Stream",
-        year: 2023,
-        type: "Serial",
-        length: "2 sezony",
-        thumb: "https://via.placeholder.com/400x600/065f46/ecfdf5?text=Packet+Stream",
-        desc: "Śledzenie pakietów przez międzywymiarową sieć. Sniffer, routery i trochę chaosu.",
-        url: "#"
-      }
-    ];
+let OS_SHOWS = [];
+
+fetch("https://raw.githubusercontent.com/EPIKSoftware/OpenShows/main/showspl.json")
+  .then(r => r.json())
+  .then(data => {
+    OS_SHOWS = data;
+    renderGrid(); // lub Twoja funkcja startowa
+  });
 
     /* ========= ELEMENTY INTRO ========= */
     const lines = [
