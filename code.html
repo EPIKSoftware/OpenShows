@@ -4,17 +4,6 @@
   <meta charset="UTF-8">
   <title>OpenShows</title>
   <style>
-    /* TWOJE ORYGINALNE STYLE - NIC NIE ZMIENIONE */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg-main: #020804;
-      --bg-panel: #06140a;
-      --accent: #4ade80;<!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8">
-  <title>OpenShows</title>
-  <style>
     * {
       box-sizing: border-box;
       margin: 0;
@@ -173,6 +162,513 @@
     }
 
     .os-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .os-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .os-logo-small {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      text-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .os-pill {
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+      background: rgba(6, 78, 59, 0.4);
+    }
+
+    .os-header-right {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .os-main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .os-section-title {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .os-section-title span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .os-section-title small {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .os-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .os-card {
+      position: relative;
+      background: radial-gradient(circle at top, #052e16 0, #022c22 45%, #020617 100%);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transform-origin: center center;
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, filter 0.15s, border-color 0.16s;
+      border: 1px solid rgba(15, 118, 110, 0.25);
+    }
+
+    .os-card:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.9);
+      filter: brightness(1.08);
+      border-color: rgba(34, 197, 94, 0.7);
+    }
+
+    .os-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.1) contrast(1.05);
+    }
+
+    .os-card-info {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 8px 10px 9px;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.96), rgba(15, 118, 110, 0.3), transparent);
+      font-size: 12px;
+    }
+
+    .os-card-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .os-card-meta {
+      font-size: 11px;
+      color: #a7f3d0;
+    }
+
+    /* ===================== MODAL ===================== */
+
+    .os-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 4, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+    }
+
+    .os-modal {
+      width: min(480px, 100% - 32px);
+      background: radial-gradient(circle at top, #064e3b 0, #022c22 40%, #020617 100%);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 1);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      animation: osModalIn 0.22s ease-out;
+    }
+
+    .os-modal-header {
+      position: relative;
+    }
+
+    .os-modal-header img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.2) contrast(1.08);
+    }
+
+    .os-modal-title {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      right: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      text-shadow: 0 0 18px rgba(0, 0, 0, 0.95);
+    }
+
+    .os-modal-body {
+      padding: 14px 16px 12px;
+      font-size: 14px;
+      color: #d1fae5;
+    }
+
+    .os-modal-meta {
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: #a7f3d0;
+    }
+
+    .os-modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px 14px;
+    }
+
+    .os-btn-play {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at top left, #22c55e 0, #16a34a 40%, #15803d 100%);
+      color: #ecfdf5;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.9);
+    }
+
+    .os-btn-close {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.6);
+      color: #e5e7eb;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* ===================== ANIMACJE ===================== */
+
+    @keyframes fadeInIntro {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeOutIntro {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-12px); }
+    }
+
+    @keyframes cursorBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    @keyframes starPulse {
+      from { opacity: 0.2; transform: scale(1); }
+      to { opacity: 0.4; transform: scale(1.05); }
+    }
+
+    @keyframes osFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes osModalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===================== RESPONSYWNOŚĆ ===================== */
+
+    @media (max-width: 700px) {
+      .os-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      #openshows-root {
+        padding: 22px 14px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- INTRO PUSIA'S UNIVERSE -->
+  <div class="intro-overlay" id="intro">
+    <div class="intro-stars"></div>
+    <div class="intro-inner">
+      <div class="intro-sub">welcome to</div>
+      <div class="intro-logo">OpenShows</div>
+
+      <div class="intro-line" id="line1"></div>
+      <div class="intro-line" id="line2"></div>
+      <div class="intro-line" id="line3"></div>
+
+      <div class="intro-hint" id="intro-hint">Ładowanie zielonej galaktyki...</div>
+
+      <button class="intro-btn" id="intro-btn" style="display:none;">
+        WEJDŹ DO OPENSHOWS
+      </button>
+
+      <div class="intro-footer">
+        frontend only • green mode • pure chaos & creativity
+      </div>
+    </div>
+  </div>
+
+  <!-- OPENSHOWS APP -->
+  <div id="openshows-root">
+    <section class="os-app" id="os-app">
+      <header class="os-header">
+        <div class="os-header-left">
+          <div class="os-logo-small">OPENSHOWS</div>
+          <div class="os-pill">GOOD SHOWS • OPEN SOURCE</div>
+        </div>
+        <div class="os-header-right">
+          Kliknij dowolny tytuł, żeby zobaczyć szczegóły. Wszystko leci z frontendu.
+        </div>
+      </header>
+
+      <main class="os-main">
+        <section>
+          <div class="os-section-title">
+            <span></span>
+            <div>Wybrane dla Ciebie</div>
+            <small>zielona galaktyka treści</small>
+          </div>
+          <div class="os-grid" id="os-grid"></div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div class="os-modal-backdrop" id="os-modal-backdrop">
+    <div class="os-modal">
+      <div class="os-modal-header">
+        <img id="os-modal-img" src="" alt="">
+        <div class="os-modal-title" id="os-modal-title"></div>
+      </div>
+      <div class="os-modal-body">
+        <div class="os-modal-meta" id="os-modal-meta"></div>
+        <div id="os-modal-desc"></div>
+      </div>
+      <div class="os-modal-actions">
+        <button class="os-btn-play" id="os-modal-play">
+          ▶ Odtwórz (demo)
+        </button>
+        <button class="os-btn-close" id="os-modal-close">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========= DANE DEMO – TU MOŻESZ PODMIENIĆ NA JSON/FIREBASE ========= */
+    const OS_SHOWS = [
+      {
+        id: "green-hack-night",
+        title: "Green Hack Night",
+        year: 2025,
+        type: "Film",
+        length: "1h 32min",
+        thumb: "https://via.placeholder.com/400x600/16a34a/022c22?text=Green+Hack+Night",
+        desc: "Nocny maraton kodu, terminal w ciemnym motywie i światła monitorów odbijające się w oczach.",
+        url: "#"
+      },
+      {
+        id: "pusia-universe",
+        title: "Pusia's Universe",
+        year: 2025,
+        type: "Specjal",
+        length: "1 odcinek",
+        thumb: "https://via.placeholder.com/400x600/22c55e/022c22?text=Pusia%27s+Universe",
+        desc: "Eksperymentalny specjał zbudowany w całości na froncie, bez backendu, bez granic wyobraźni.",
+        url: "#"
+      },
+      {
+        id: "low-level-forest",
+        title: "Low-level Forest",
+        year: 2024,
+        type: "Serial",
+        length: "3 sezony",
+        thumb: "https://via.placeholder.com/400x600/14532d/bbf7d0?text=Low-level+Forest",
+        desc: "Głęboki jak stos wywołań, zielony jak terminal. Tam gdzie hardware spotyka się z magią.",
+        url: "#"
+      },
+      {
+        id: "packet-stream",
+        title: "Packet Stream",
+        year: 2023,
+        type: "Serial",
+        length: "2 sezony",
+        thumb: "https://via.placeholder.com/400x600/065f46/ecfdf5?text=Packet+Stream",
+        desc: "Śledzenie pakietów przez międzywymiarową sieć. Sniffer, routery i trochę chaosu.",
+        url: "#"
+      }
+    ];
+
+    /* ========= ELEMENTY INTRO ========= */
+    const lines = [
+      "Wśród gwiazd, gdzie kreatywność miesza się z kodem...",
+      "Gdzie każdy bug staje się nową misją...",
+      "Powstaje zielone uniwersum, które nosi Twoje imię."
+    ];
+
+    const lineElements = [
+      document.getElementById("line1"),
+      document.getElementById("line2"),
+      document.getElementById("line3")
+    ];
+
+    const hintEl = document.getElementById("intro-hint");
+    const btnEl = document.getElementById("intro-btn");
+    const introEl = document.getElementById("intro");
+
+    /* ========= ELEMENTY OPENSHOWS ========= */
+    const appSection = document.getElementById("os-app");
+    const gridEl = document.getElementById("os-grid");
+
+    const modalBackdrop = document.getElementById("os-modal-backdrop");
+    const modalImg = document.getElementById("os-modal-img");
+    const modalTitle = document.getElementById("os-modal-title");
+    const modalMeta = document.getElementById("os-modal-meta");
+    const modalDesc = document.getElementById("os-modal-desc");
+    const modalPlay = document.getElementById("os-modal-play");
+    const modalClose = document.getElementById("os-modal-close");
+
+    let currentShow = null;
+
+    /* ========= FUNKCJE INTRO ========= */
+
+    function typeLine(index, text, callback) {
+      const el = lineElements[index];
+      el.classList.add("visible");
+      el.innerHTML = "";
+
+      let i = 0;
+      const cursor = document.createElement("span");
+      cursor.className = "cursor";
+      cursor.textContent = " ";
+      el.appendChild(cursor);
+
+      const interval = setInterval(() => {
+        if (i < text.length) {
+          cursor.insertAdjacentText("beforebegin", text.charAt(i));
+          i++;
+        } else {
+          clearInterval(interval);
+          cursor.remove();
+          if (callback) setTimeout(callback, 400);
+        }
+      }, 38);
+    }
+
+    function startIntroTyping() {
+      typeLine(0, lines[0], () => {
+        typeLine(1, lines[1], () => {
+          typeLine(2, lines[2], () => {
+            hintEl.textContent = "Gotowe. Wejdź do zielonego OpenShows.";
+            btnEl.style.display = "inline-block";
+          });
+        });
+      });
+    }
+
+    function closeIntroAndOpenApp() {
+      introEl.style.animation = "fadeOutIntro 0.45s ease-in forwards";
+      setTimeout(() => {
+        introEl.style.display = "none";
+        document.body.style.overflow = "auto";
+        openApp();
+      }, 460);
+    }
+
+    /* ========= FUNKCJE OPENSHOWS ========= */
+
+    function openApp() {
+      appSection.style.display = "flex";
+      renderGrid();
+    }
+
+    function renderGrid() {
+      if (!gridEl) return;
+      gridEl.innerHTML = "";
+
+      OS_SHOWS.forEach(show => {
+        const card = document.createElement("article");
+        card.className = "os-card";
+        card.innerHTML = `
+          <img src="${show.thumb}" alt="${show.title}">
+          <div class="os-card-info">
+            <div class="os-card-title">${show.title}</div>
+            <div class="os-card-meta">${show.year} • ${show.type}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => openModal(show));
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openModal(show) {
+      currentShow = show;
+      modalImg.src = show.thumb;
+      modalImg.alt = show.title;
+      modalTitle.textContent = show.title;
+      modalMeta.textContent = `${show.year} • ${show.type} • ${show.length}`;
+      modalDesc.textContent = show.desc;
+      modalBackdrop.style.display = "flex";
+    }
+
+    function closeModal() {
+      modalBackdrop.style.display = "none";
+      currentShow = null;
+    }
+
+    function playShow() {
+      if (!currentShow) return;
+      alert("Demo odtwarzania: " + currentShow.title + " (tu kiedyś będzie prawdziwy player)");
+    }
+
+    /* ========= EVENTY ========= */
+
+    btnEl.addEventListener("click", closeIntroAndOpenApp);
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    modalPlay.addEventListener("click", playShow);
+
+    window.addEventListener("load", () => {
+      setTimeout(startIntroTyping, 400);
+    });
+  </script>
+</body>
+</html>
+-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
